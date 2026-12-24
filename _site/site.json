@@ -1,0 +1,21 @@
+{
+ "id": "60_Alphabet_Animer",
+ "titre": "Montgolphabet · 1 828 lettres, dont 1 178 animées",
+ "date": "2026-12-24",
+ "palette": "sunset",
+ "medias": 1841,
+ "types": [
+  "image",
+  "audio",
+  "musique"
+ ],
+ "apercu": "_site/apercu.jpg",
+ "curseur": {
+  "forme": "manche à air de 33 px en cinq anneaux de toile, vraie chaîne simulée : elle pend au repos, se tend à l'opposé du mouvement et se lève selon la cadence de l'image survolée",
+  "centre": "l'anneau du mât, cercle ivoire #fff1e6 de 7 px percé d'un point nuit #1a0a14, sur le point visé exact",
+  "couleur": "les anneaux alternent les deux couleurs principales (c1, c2) de l'image survolée ; au repos orange et rose de la palette",
+  "trainee": "allée de tourbillons : des spirales de vent se détachent en alternance à gauche et à droite du chemin suivi, tournent en sens opposés et s'effacent (canvas, 60 au plus)",
+  "survol": "amarrage : quatre cordes partent des coins de la carte et s'attachent à des piquets + étiquette « ↗ Ouvrir · W · Patchwork · 4 vues · 4 images/s » avec la vraie lettre animée dedans",
+  "clic": "coup de brûleur : une flamme de plasma jaillit du point + 8 à 14 petits ballons éjectés puis portés par l'air chaud + anneau d'air chaud dans le shader"
+ }
+}

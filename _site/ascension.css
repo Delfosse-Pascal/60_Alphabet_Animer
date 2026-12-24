@@ -1,0 +1,36 @@
+/* Montgolphabet : l'ascension. Le ciel est un objet de nuit fixe ; les commandes suivent le thème, couleurs verrouillées. */
+html body .as { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; font-family: var(--ui, 'Segoe UI', system-ui, sans-serif); color: var(--texte) !important; }
+html body .as * { box-sizing: border-box; }
+html body .as [hidden] { display: none !important; }
+.as-vol { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .8rem; align-items: stretch; }
+.as-vue { display: block; width: 100%; height: 100%; max-height: 440px; min-height: 0; padding: 14px; object-fit: contain; background: #fff3e6; border: 2px solid #ff7b1c; border-radius: 20px; }
+.as-ciel { position: relative; height: clamp(320px, 36cqw, 440px); overflow: hidden; background: #1a0a14; border-radius: 20px; cursor: grab; touch-action: pan-y; }
+.as-ciel:active { cursor: grabbing; }
+.as-ciel canvas { display: block; width: 100%; height: 100%; }
+html body .as .as-ciel:focus-visible { outline: 3px solid var(--texte) !important; outline-offset: 3px; box-shadow: none !important; }
+.as-attente .as-vol { opacity: .5; }
+.as-seule .as-ciel, .as-seule :is(.as-avant, .as-jouer, .as-apres, .as-envers, .as-vitesse) { display: none !important; }
+.as-seule .as-vol { grid-template-columns: minmax(0, 22rem); justify-content: center; }
+.as-seule .as-vue { height: 320px; }
+html body .as p { margin: 0; padding: .5rem .9rem; font-size: 1rem; line-height: 1.5; border-radius: 12px; color: var(--texte) !important; background: var(--fond-carte) !important; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+html body .as p:empty { display: none; }
+.as-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+html body .as :is(button, .as-vitesse) {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 46px; margin: 0; padding: .5rem 1.1rem; font: 600 1rem/1.2 var(--ui, 'Segoe UI', sans-serif); border-radius: 99px;
+  color: var(--texte) !important; background: var(--fond-carte) !important; border: 2px solid var(--bordure) !important;
+}
+html body .as button { cursor: pointer; }
+html body .as .as-jouer { min-width: 7rem; color: #1a0a14 !important; background: linear-gradient(100deg, #ffb36b, #ff8fb8) !important; border-color: #c2505e !important; }
+html body .as .as-jouer:disabled { color: var(--texte) !important; background: var(--fond-carte) !important; border-color: var(--bordure) !important; cursor: not-allowed; }
+html body .as button[aria-pressed="true"] { color: #1a0a14 !important; background: #ffb36b !important; }
+html body .as button[aria-pressed="true"]::before { content: "✓"; }
+html body .as :is(button, input):focus-visible { outline: 3px solid var(--texte) !important; outline-offset: 3px; }
+html body .as .as-vitesse :is(span, output) { color: var(--texte) !important; background: var(--fond-carte) !important; }
+.as-vitesse input { width: 9rem; accent-color: #ff7b1c; }
+.as-vitesse output { min-width: 2.6em; font-variant-numeric: tabular-nums; }
+@container (max-width: 700px) {
+  .as-vol { grid-template-columns: minmax(0, 1fr); }
+  .as-vue { height: 210px; }
+  .as-ciel { height: 340px; }
+  .as-commandes > * { flex: 1 1 auto; }
+}

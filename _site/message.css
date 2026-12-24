@@ -1,0 +1,68 @@
+/* Montgolphabet : le message volant. Texte et fond toujours posés ensemble, verrouillés : des feuilles distantes repeignent button, table et body. */
+html body .mv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; font-family: var(--ui, 'Segoe UI', system-ui, sans-serif); color: var(--texte) !important; }
+html body .mv *, html body .mv { box-sizing: border-box; }
+html body .mv [hidden] { display: none !important; }
+html body .mv :is(p, fieldset) { margin: 0; }
+html body .mv :is(p, legend, .mv-saisie label, #mv-compte, .mv-pour) { color: var(--texte) !important; background: var(--fond-carte) !important; }
+html body .mv :is(p, .mv-avance) { padding: .55rem .9rem; border-radius: 12px; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+html body .mv p:empty { display: none; }
+
+/* La saisie */
+.mv-saisie { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: end; }
+html body .mv :is(.mv-saisie label, legend) { justify-self: start; padding: .2rem .8rem; border-radius: 99px; font-size: 1.05rem; font-weight: 700; }
+html body .mv #mv-compte { order: 1; padding: .2rem .8rem; border-radius: 99px; font-size: .95rem; font-variant-numeric: tabular-nums; }
+html body .mv textarea {
+  order: 2; grid-column: 1 / -1; width: 100%; margin: 0; padding: .8rem 1rem; resize: vertical; font: 600 1.4rem/1.35 var(--ui, 'Segoe UI', sans-serif);
+  color: var(--texte) !important; background: var(--fond-carte) !important; border: 2px solid var(--bordure) !important; border-radius: 16px;
+}
+
+/* La scène : la banderole vole sur son ciel ; sans fond, c'est la page qu'on voit */
+.mv-scene { min-height: 190px; border-radius: 26px; box-shadow: inset 0 0 0 1.5px var(--bordure); touch-action: pan-y; }
+html body .mv .mv-lettre { min-width: 0 !important; min-height: 0 !important; background: none !important; border: 0 !important; box-shadow: none; cursor: pointer; border-radius: 8px; filter: drop-shadow(0 2px 2px rgba(26, 10, 20, .28)); transition: filter .2s; }
+html body .mv .mv-lettre:hover { filter: drop-shadow(0 5px 5px rgba(26, 10, 20, .5)); }
+html body .mv .mv-lettre:focus-visible { outline: 3px solid #1a0a14 !important; outline-offset: 1px; box-shadow: 0 0 0 7px #ffffff !important; z-index: 2; }
+html body .mv .mv-aide { padding-block: .3rem; font-size: .95rem; }
+
+/* Boutons */
+.mv-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+html body .mv button:not(.mv-lettre) {
+  min-height: 46px; padding: .55rem 1.15rem; font: 600 1rem/1.2 var(--ui, 'Segoe UI', sans-serif); cursor: pointer; border-radius: 99px;
+  color: var(--texte) !important; background: var(--fond-carte) !important; border: 2px solid var(--bordure) !important; transition: translate .35s cubic-bezier(.2, .9, .25, 1.4);
+}
+html body .mv button:not(.mv-lettre):hover { translate: 0 -3px; }
+html body .mv button.mv-fort { color: #1a0a14 !important; background: linear-gradient(100deg, #ffb36b, #ff8fb8) !important; border-color: #c2505e !important; }
+html body .mv button[aria-pressed="true"] { color: #1a0a14 !important; background: #ffb36b !important; }
+html body .mv button[aria-pressed="true"]::before { content: "✓ "; }
+html body .mv :is(button, textarea):focus-visible { outline: 3px solid var(--texte) !important; outline-offset: 3px; }
+.mv-avance { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; background: var(--fond-carte); border: 2px solid var(--bordure); }
+.mv-avance progress { flex: 1 1 10rem; height: 14px; accent-color: #ff7b1c; }
+.mv-pour { font-variant-numeric: tabular-nums; }
+
+/* Réglages */
+.mv-reglages { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+html body .mv fieldset { min-width: 0; padding: 0; border: 0; background: none; }
+html body .mv legend { margin-bottom: .5rem; }
+.mv-choix > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+html body .mv label { position: relative; margin: 0; cursor: pointer; }
+html body .mv input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+html body .mv label > input + span { display: flex; align-items: center; color: var(--texte) !important; background: var(--fond-carte) !important; border: 2px solid var(--bordure); }
+html body .mv .mv-choix label > span { gap: .5rem; min-height: 44px; padding: .4rem .95rem; border-radius: 99px; font-size: 1rem; }
+.mv-pastille { flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--texte); }
+html body .mv input:checked + span { border-color: var(--texte) !important; box-shadow: inset 0 0 0 2px var(--texte); font-weight: 700; }
+html body .mv .mv-choix input:checked + span::before { content: "✓"; }
+html body .mv input:focus-visible + span { outline: 3px solid var(--texte); outline-offset: 3px; }
+
+/* Les 60 alphabets */
+.mv-alphabets { position: relative; }
+html body .mv .mv-hasard { margin: 0 0 .7rem; }
+.mv-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .6rem; max-height: 26rem; padding: 6px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+html body .mv .mv-alph > span { flex-direction: column; gap: .4rem; height: 100%; padding: 6px 6px .5rem; border-radius: 16px; text-align: center; }
+.mv-apercu { display: grid; place-items: center; width: 100%; height: 74px; border-radius: 11px; background: #fff3e6; color: #1a0a14; font: 800 1.5rem/1 var(--ui, 'Segoe UI', sans-serif); }
+.mv-apercu :is(img, canvas) { max-width: 92%; max-height: 64px; width: auto; height: auto; }
+.mv-alph em { font-style: normal; font-size: .9rem; line-height: 1.25; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .mv-grille { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .45rem; }
+  .mv-scene { border-radius: 18px; }
+  .mv-actions button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { html body .mv * { transition: none !important; } }

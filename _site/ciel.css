@@ -1,0 +1,59 @@
+/* La montgolfiade (ciel.js). Texte et fond toujours posés ensemble et verrouillés : une feuille distante impose ses couleurs aux boutons.
+   Contrastes mesurés par tests/ciel.mjs, en jour et en nuit. */
+#ciel { --c-fond: var(--fond-carte, #1f0d19); --c-texte: var(--texte, #ffeedd); --c-bord: var(--bordure, #b9708c); --c-actif: var(--accent1, #ff7b1c); --c-actif-texte: var(--fond, #1a0a14); --c-focus: var(--accent1, #ffd2a8); } /* les couleurs du thème : leurs contrastes sont contrôlés par generer.py */
+#ciel { font-family: var(--ui, system-ui, sans-serif); max-width: 100%; padding-bottom: 14px; border-radius: 22px; background: var(--c-fond) !important; color: var(--c-texte) !important; }
+#ciel > :not(.ciel-scene) { margin-left: 14px; margin-right: 14px; }
+#ciel [hidden] { display: none !important; }
+
+/* Ce dégradé tient lieu de ciel avant WebGL et sous le repli 2D */
+#ciel .ciel-scene { position: relative; height: 70vh; min-height: 420px; overflow: hidden; border-radius: 22px 22px 0 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; isolation: isolate;
+  background: linear-gradient(#1a0a14, #4a1f55 38%, #a8406f 60%, #ff7b1c 73%, #3a1529 75%, #170811); }
+html[data-mode="jour"] #ciel .ciel-scene { background: linear-gradient(#d9bfe0, #ffd3cf 45%, #fff0da 73%, #d9a9b8 75%, #b98096); }
+#ciel[data-vue="carte"] .ciel-scene { height: 78vh; touch-action: none; }
+#ciel .ciel-scene:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+#ciel .ciel-scene.ciel-glisse { cursor: grabbing; }
+#ciel .ciel-toile { position: absolute; inset: 0 0 28px; width: 100%; height: calc(100% - 28px); display: block; }
+
+/* Repères */
+#ciel .ciel-reperes { position: absolute; inset: auto 0 0; height: 28px; overflow: hidden; background: var(--c-fond) !important; color: var(--c-texte) !important; border-top: 1px solid var(--c-bord); font-size: 13px; font-weight: 600; line-height: 27px; font-variant-numeric: tabular-nums; }
+#ciel .ciel-reperes span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+#ciel .ciel-echelle span { position: absolute; left: 0; transform: translateY(-50%); padding: 1px 8px 1px 6px; border-radius: 0 9px 9px 0; background: var(--c-fond) !important; color: var(--c-texte) !important; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; pointer-events: none; }
+
+#ciel .ciel-devant .ciel-echelle { display: none; }
+
+/* Le ballon visé : --bx, --by, --br sont posés par ciel.js à chaque image */
+#ciel .ciel-vraie { position: absolute; left: var(--bx); top: calc(var(--by) - var(--br) * .05); width: calc(var(--br) * 1.22); height: calc(var(--br) * 1.22); max-width: none; object-fit: contain; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+#ciel .ciel-vraie.ciel-la { opacity: 1; }
+#ciel .ciel-etiquette { position: absolute; left: clamp(116px, var(--bx), calc(100% - 116px)); top: calc(var(--by) - var(--br) - 6px); transform: translate(-50%, -100%); max-width: 220px; padding: 5px 12px; border-radius: 12px; border: 1px solid var(--c-bord); background: var(--c-fond) !important; color: var(--c-texte) !important; font-size: 13px; line-height: 1.3; text-align: center; pointer-events: none; }
+#ciel .ciel-etiquette b { display: block; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+#ciel .ciel-etiquette span { white-space: nowrap; }
+
+/* Commandes */
+#ciel button { margin: 0; padding: 0 14px; min-width: 0; min-height: 40px; width: auto; border: 1px solid var(--c-bord) !important; border-radius: 12px; background: var(--c-fond) !important; color: var(--c-texte) !important; font: 600 14px/1.2 var(--ui, system-ui, sans-serif); text-shadow: none; box-shadow: none; cursor: pointer; }
+#ciel button:hover { border-color: var(--c-focus) !important; box-shadow: inset 0 0 0 1px var(--c-focus); }
+#ciel button:focus-visible, #ciel summary:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+#ciel button[aria-pressed="true"], #ciel button.ciel-tenu { background: var(--c-actif) !important; color: var(--c-actif-texte) !important; border-color: var(--c-actif) !important; }
+#ciel .ciel-signes { display: grid; grid-template-columns: repeat(37, minmax(0, 1fr)); gap: 4px; margin-top: 10px; margin-bottom: 10px; }
+#ciel .ciel-signes button { padding: 0; border-radius: 9px; }
+#ciel .ciel-commandes { display: flex; flex-wrap: wrap; gap: 6px; }
+#ciel [data-a="souffler"], #ciel [data-a="moins"] { margin-left: 16px; }
+#ciel [data-a="souffler"] { touch-action: none; user-select: none; -webkit-user-select: none; }
+#ciel > p { margin-top: 8px; margin-bottom: 0; font-size: 15px; line-height: 1.5; color: var(--c-texte) !important; background: none; }
+#ciel > .ciel-dire { min-height: 1.5em; font-weight: 600; }
+#ciel .ciel-liste { margin-top: 8px; color: var(--c-texte) !important; }
+#ciel .ciel-liste summary { min-height: 32px; font-weight: 600; cursor: pointer; }
+#ciel .ciel-liste ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 6px; max-height: 340px; margin: 8px 0 0; padding: 4px; overflow: auto; list-style: none; }
+#ciel .ciel-liste li { margin: 0; }
+#ciel .ciel-liste button { width: 100%; padding: 6px 12px; text-align: left; }
+
+/* Veille : le reste de la page est masqué, donc hors d'atteinte du clavier */
+html:has(.ciel-plein) { overflow: hidden; }
+body:has(.ciel-plein) > * { visibility: hidden; }
+body:has(.ciel-plein) dialog, #ciel .ciel-plein { visibility: visible; }
+#ciel .ciel-scene > button { display: none; }
+#ciel .ciel-scene.ciel-plein { position: fixed; inset: 0; z-index: 2147483000; width: 100%; height: 100%; border-radius: 0; }
+#ciel .ciel-plein > button { display: block; position: absolute; top: 14px; right: 14px; }
+
+@media (max-width: 1100px) { #ciel .ciel-signes { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); } }
+@media (max-width: 600px) { #ciel .ciel-scene { min-height: 380px; } #ciel[data-vue="carte"] .ciel-scene { height: 72vh; } #ciel .ciel-signes button { min-height: 38px; } #ciel .ciel-commandes button { margin-left: 0; } }
+@media (forced-colors: active) { #ciel button[aria-pressed="true"] { outline: 2px solid Highlight; } }
